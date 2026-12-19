@@ -1,0 +1,401 @@
+id,date,method,pathname,status,timestamp,level,event_message,log_type,log_count,logs,auth_user
+529be966-814e-49dc-8bcf-b1e11f88f5c4,"""2026-12-19T03:17:51.354Z""",GET,/auth/v1/health,200,2026-12-19T03:17:51.354000,success,GET | 200 | https://pxsyscvxnsqqwvypripg.supabase.co/auth/v1/health | @supabase-infra/mgmt-api/v1.1128.2,edge,null,[],null
+2aab625a-5b9e-4871-8dc7-feb7362c7aa8,"""2026-12-19T03:17:35.343Z""",,,00000,2026-12-19T03:17:35.343000,success,"statement: SET statement_timeout='58s'; SET idle_session_timeout='58s';
+
+CREATE OR REPLACE FUNCTION pg_temp.count_estimate(
+    query text
+) RETURNS integer LANGUAGE plpgsql AS $$
+DECLARE
+    plan jsonb;
+BEGIN
+    EXECUTE 'EXPLAIN (FORMAT JSON)' || query INTO plan;
+    RETURN plan->0->'Plan'->'Plan Rows';
+END;
+$$;
+
+
+with approximation as (
+    select
+      reltuples as estimate,
+      -- Whole-tree heap size. A partitioned PARENT (relkind 'p') has no storage
+      -- of its own, so its size is the sum over pg_partition_tree; every other
+      -- relkind uses its own heap directly (pg_partition_tree returns NO rows
+      -- for a plain non-partitioned table, so it cannot be used unconditionally).
+      -- Views/foreign tables yield 0 (-> exact count, unchanged behavior).
+      case when relkind = 'p'
+        then (select coalesce(sum(pg_relation_size(relid)), 0) from pg_partition_tree(oid))
+        else pg_relation_size(oid)
+      end as bytes
+    from pg_class
+    where oid = 17674
+)
+select
+  case
+    when estimate = -1 and bytes > 10000000 then pg_temp.count_estimate('select * from public.students')
+    when estimate > 50000 then estimate
+    else (select count(*) from public.students)
+  end as count,
+  (estimate > 50000 or (estimate = -1 and bytes > 10000000)) as is_estimate
+from approximation;
+
+
+-- source: dashboard
+-- user: session:adc88c67-fc4f-47f3-97c2-595a8ef56895
+-- date: 2026-12-19T03:17:34.011Z",postgres,null,[],null
+46196207-77e1-48c8-a66b-c288699e719f,"""2026-12-19T03:17:31.498Z""",,,00000,2026-12-19T03:17:31.498000,success,"statement: SET statement_timeout='58s'; SET idle_session_timeout='58s';
+
+CREATE OR REPLACE FUNCTION pg_temp.count_estimate(
+    query text
+) RETURNS integer LANGUAGE plpgsql AS $$
+DECLARE
+    plan jsonb;
+BEGIN
+    EXECUTE 'EXPLAIN (FORMAT JSON)' || query INTO plan;
+    RETURN plan->0->'Plan'->'Plan Rows';
+END;
+$$;
+
+
+with approximation as (
+    select
+      reltuples as estimate,
+      -- Whole-tree heap size. A partitioned PARENT (relkind 'p') has no storage
+      -- of its own, so its size is the sum over pg_partition_tree; every other
+      -- relkind uses its own heap directly (pg_partition_tree returns NO rows
+      -- for a plain non-partitioned table, so it cannot be used unconditionally).
+      -- Views/foreign tables yield 0 (-> exact count, unchanged behavior).
+      case when relkind = 'p'
+        then (select coalesce(sum(pg_relation_size(relid)), 0) from pg_partition_tree(oid))
+        else pg_relation_size(oid)
+      end as bytes
+    from pg_class
+    where oid = 17685
+)
+select
+  case
+    when estimate = -1 and bytes > 10000000 then pg_temp.count_estimate('select * from public.teachers')
+    when estimate > 50000 then estimate
+    else (select count(*) from public.teachers)
+  end as count,
+  (estimate > 50000 or (estimate = -1 and bytes > 10000000)) as is_estimate
+from approximation;
+
+
+-- source: dashboard
+-- user: session:adc88c67-fc4f-47f3-97c2-595a8ef56895
+-- date: 2026-12-19T03:17:30.260Z",postgres,null,[],null
+96a102e2-e2a9-4669-ac78-80278ac6286f,"""2026-12-19T03:17:19.858Z""",,,00000,2026-12-19T03:17:19.858000,success,"statement: SET statement_timeout='58s'; SET idle_session_timeout='58s';
+
+CREATE OR REPLACE FUNCTION pg_temp.count_estimate(
+    query text
+) RETURNS integer LANGUAGE plpgsql AS $$
+DECLARE
+    plan jsonb;
+BEGIN
+    EXECUTE 'EXPLAIN (FORMAT JSON)' || query INTO plan;
+    RETURN plan->0->'Plan'->'Plan Rows';
+END;
+$$;
+
+
+with approximation as (
+    select
+      reltuples as estimate,
+      -- Whole-tree heap size. A partitioned PARENT (relkind 'p') has no storage
+      -- of its own, so its size is the sum over pg_partition_tree; every other
+      -- relkind uses its own heap directly (pg_partition_tree returns NO rows
+      -- for a plain non-partitioned table, so it cannot be used unconditionally).
+      -- Views/foreign tables yield 0 (-> exact count, unchanged behavior).
+      case when relkind = 'p'
+        then (select coalesce(sum(pg_relation_size(relid)), 0) from pg_partition_tree(oid))
+        else pg_relation_size(oid)
+      end as bytes
+    from pg_class
+    where oid = 17999
+)
+select
+  case
+    when estimate = -1 and bytes > 10000000 then pg_temp.count_estimate('select * from public.users')
+    when estimate > 50000 then estimate
+    else (select count(*) from public.users)
+  end as count,
+  (estimate > 50000 or (estimate = -1 and bytes > 10000000)) as is_estimate
+from approximation;
+
+
+-- source: dashboard
+-- user: session:adc88c67-fc4f-47f3-97c2-595a8ef56895
+-- date: 2026-12-19T03:17:18.458Z",postgres,null,[],null
+1791d76d-779b-4487-8f01-3748051df302,"""2026-12-19T03:10:49.380Z""",,,00000,2026-12-19T03:10:49.380000,success,"checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.389 s, sync=0.004 s, total=0.440 s; sync files=2, longest=0.004 s, average=0.002 s; distance=16385 kB, estimate=45852 kB; lsn=0/DE000060, redo lsn=0/DD000558",postgres,null,[],null
+5e1c4da0-5703-4c4d-9240-b9c16699dbd2,"""2026-12-19T03:10:48.944Z""",,,00000,2026-12-19T03:10:48.944000,success,checkpoint starting: time,postgres,null,[],null
+7791ac02-7354-4c0d-9bde-222d2bc0ecb4,"""2026-12-19T03:01:05.195Z""",POST,/admin/v1/network-bans/retrieve,200,2026-12-19T03:01:05.195000,success,POST | 200 | https://pxsyscvxnsqqwvypripg.supabase.co/admin/v1/network-bans/retrieve | @supabase-infra/mgmt-api/v1.1128.2,edge,null,[],null
+9c7c1ee4-ba86-4177-9a80-29b3ba6d1b4d,"""2026-12-19T02:25:47.857Z""",,,00000,2026-12-19T02:25:47.857000,success,"checkpoint complete: wrote 12 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=1.110 s, sync=0.004 s, total=1.131 s; sync files=12, longest=0.003 s, average=0.001 s; distance=49126 kB, estimate=49126 kB; lsn=0/DC000080, redo lsn=0/DC000028",postgres,null,[],null
+167e65bb-2ca2-4b26-b445-5f91d142bcca,"""2026-12-19T02:25:46.726Z""",,,00000,2026-12-19T02:25:46.726000,success,checkpoint starting: time,postgres,null,[],null
+5c3bf06a-9f79-4337-8d02-0b723b2a49d5,"""2026-12-19T02:22:34.569Z""",POST,/admin/v1/network-bans/retrieve,200,2026-12-19T02:22:34.569000,success,POST | 200 | https://pxsyscvxnsqqwvypripg.supabase.co/admin/v1/network-bans/retrieve | @supabase-infra/mgmt-api/v1.1128.2,edge,null,[],null
+274a6d19-1ca5-4e9d-b811-b615730e7541,"""2026-12-19T02:20:48.445Z""",,,00000,2026-12-19T02:20:48.445000,success,"checkpoint complete: wrote 16 buffers (0.1%); 0 WAL file(s) added, 0 removed, 2 recycled; write=1.526 s, sync=0.004 s, total=1.563 s; sync files=17, longest=0.003 s, average=0.001 s; distance=16409 kB, estimate=31132 kB; lsn=0/D9006578, redo lsn=0/D9006520",postgres,null,[],null
+23d75495-f64d-4cdf-a90e-fc08e138380f,"""2026-12-19T02:20:46.884Z""",,,00000,2026-12-19T02:20:46.884000,success,checkpoint starting: time,postgres,null,[],null
+38285eba-1373-4829-bd5f-956dbc4b9f30,"""2026-12-19T02:20:20.200Z""",,,42P07,2026-12-19T02:20:20.200000,error,"relation ""specialties"" already exists",postgres,null,[],null
+317d969f-d04f-4dbc-9fac-11ae067cabb4,"""2026-12-19T02:20:20.172Z""",,,00000,2026-12-19T02:20:20.172000,success,"statement: -- ========================================================================
+-- Информационная система «Учёт успеваемости в колледже»
+-- Схема базы данных для PostgreSQL (адаптация T-SQL из отчёта о ПП)
+-- Источник: отчёт о производственной практике Пожидаева Евгения Александровича,
+-- группа ИС-414, курс 4, специальность 09.02.07 «Информационные системы и программирование»
+-- База практики: Филиал УУНиТ в г. Кумертау «Авиационный технический колледж»
+-- ========================================================================
+-- Подключение (см. https://supabase.com/docs/guides/database/connecting-to-postgres):
+--   psql ""postgresql://USER:PASSWORD@HOST:PORT/DBNAME""
+--   Supabase пример:  psql ""postgresql://postgres.:<pass>@aws-0-<region>.pooler.supabase.com:6543/postgres?sslmode=require""
+--
+-- ========================================================================
+
+
+CREATE TABLE specialties (
+    specialty_id SERIAL PRIMARY KEY,
+    code VARCHAR(16) NOT NULL UNIQUE,
+    name VARCHAR(150) NOT NULL
+);
+
+CREATE TABLE student_groups (
+    group_id SERIAL PRIMARY KEY,
+    name VARCHAR(16) NOT NULL UNIQUE,
+    course_no SMALLINT NOT NULL CHECK (course_no BETWEEN 1 AND 4),
+    specialty_id INT NOT NULL REFERENCES specialties(specialty_id)
+);
+
+CREATE TABLE students (
+    student_id SERIAL PRIMARY KEY,
+    last_name VARCHAR(50) NOT NULL,
+    first_name VARCHAR(50) NOT NULL,
+    middle_name VARCHAR(50),
+    birth_date DATE,
+    group_id INT NOT NULL REFERENCES student_groups(group_id)
+);
+
+CREATE TABLE teachers (
+    teacher_id SERIAL PRIMARY KEY,
+    full_name VARCHAR(120) NOT NULL,
+    position VARCHAR(60)
+);
+
+CREATE TABLE disciplines (
+    discipline_id SERIAL PRIMARY KEY,
+    name VARCHAR(120) NOT NULL UNIQUE,
+    hours SMALLINT NOT NULL CHECK (hours > 0)
+);
+
+CREATE TABLE assignments (
+    assignment_id SERIAL PRIMARY KEY,
+    group_id INT NOT NULL REFERENCES student_groups(group_id),
+    discipline_id INT NOT NULL REFERENCES disciplines(discipline_id),
+    teacher_id INT NOT NULL REFERENCES teachers(teacher_id),
+    semester SMALLINT NOT NULL CHECK (semester BETWEEN 1 AND 8),
+    UNIQUE (group_id, discipline_id, semester)
+);
+
+CREATE TABLE grades (
+    grade_id SERIAL PRIMARY KEY,
+    student_id INT NOT NULL REFERENCES students(student_id),
+    assignment_id INT NOT NULL REFERENCES assignments(assignment_id),
+    grade_date DATE NOT NULL DEFAULT CURRENT_DATE,
+    value SMALLINT NOT NULL CHECK (value BETWEEN 2 AND 5),
+    control_type VARCHAR(30) NOT NULL DEFAULT 'Текущий'
+        CHECK (control_type IN ('Текущий', 'Рубежный', 'Зачёт', 'Экзамен'))
+);
+
+CREATE TABLE absences (
+    absence_id SERIAL PRIMARY KEY,
+    student_id INT NOT NULL REFERENCES students(student_id),
+    assignment_id INT NOT NULL REFERENCES assignments(assignment_id),
+    absence_date DATE NOT NULL,
+    hours SMALLINT NOT NULL DEFAULT 2 CHECK (hours BETWEEN 1 AND 8),
+    is_excused BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+CREATE TABLE users (
+    user_id SERIAL PRIMARY KEY,
+    login VARCHAR(40) NOT NULL UNIQUE,
+    password_hash CHAR(64) NOT NULL,
+    salt CHAR(16) NOT NULL,
+    role VARCHAR(10) NOT NULL CHECK (role IN ('admin', 'teacher', 'student')),
+    teacher_id INT REFERENCES teachers(teacher_id),
+    student_id INT REFERENCES students(student_id)
+);
+
+CREATE INDEX ix_students_group ON students(group_id);
+CREATE INDEX ix_grades_student ON grades(student_id, assignment_id);
+CREATE INDEX ix_absences_student ON absences(student_id, assignment_id);
+
+CREATE OR REPLACE VIEW vw_student_average AS
+SELECT s.student_id,
+       s.last_name || ' ' || s.first_name AS student_name,
+       g.name AS group_name,
+       d.name AS discipline,
+       a.assignment_id,
+       CAST(AVG(CAST(gr.value AS NUMERIC(4,2))) AS NUMERIC(4,2)) AS avg_grade,
+       COUNT(gr.grade_id) AS grades_count
+FROM grades gr
+JOIN students s ON s.student_id = gr.student_id
+JOIN assignments a ON a.assignment_id = gr.assignment_id
+JOIN disciplines d ON d.discipline_id = a.discipline_id
+JOIN student_groups g ON g.group_id = s.group_id
+GROUP BY s.student_id, s.last_name, s.first_name, g.name, d.name, a.assignment_id;
+
+CREATE OR REPLACE FUNCTION usp_group_report(p_group_id INT)
+RETURNS TABLE (
+    student_id INT,
+    student_name VARCHAR(101),
+    avg_grade NUMERIC(4,2),
+    absence_hours INT,
+    two_count INT
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    RETURN QUERY
+    SELECT s.student_id,
+           CAST(s.last_name || ' ' || s.first_name AS VARCHAR(101)),
+           CAST(AVG(CAST(gr.value AS NUMERIC(4,2))) AS NUMERIC(4,2)),
+           CAST(COALESCE((SELECT SUM(ab.hours) FROM absences ab WHERE ab.student_id = s.student_id), 0) AS INT),
+           CAST(SUM(CASE WHEN gr.value = 2 THEN 1 ELSE 0 END) AS INT)
+    FROM students s
+    LEFT JOIN grades gr ON gr.student_id = s.student_id
+    WHERE s.group_id = p_group_id
+    GROUP BY s.student_id, s.last_name, s.first_name;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION trg_grades_check_group() RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    student_group_id INT;
+    assignment_group_id INT;
+BEGIN
+    SELECT group_id INTO student_group_id FROM students WHERE student_id = NEW.student_id;
+    SELECT group_id INTO assignment_group_id FROM assignments WHERE assignment_id = NEW.assignment_id;
+    IF student_group_id IS DISTINCT FROM assignment_group_id THEN
+        RAISE EXCEPTION 'Оценка не может быть выставлена: студент не относится к группе дисциплины';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_grades_check_group
+BEFORE INSERT OR UPDATE ON grades
+FOR EACH ROW EXECUTE FUNCTION trg_grades_check_group();
+
+-- ========================================================================
+-- Тестовые данные (по отчёту: 3 группы, 16 студентов, 233 оценки — здесь репрезентативная выборка)
+-- ========================================================================
+INSERT INTO specialties (code, name) VALUES ('09.02.07', 'Информационные системы и программирование');
+
+INSERT INTO student_groups (name, course_no, specialty_id) VALUES
+('ИС-414', 4, 1),
+('ТМ-312', 3, 1),
+('Э-211', 2, 1);
+
+INSERT INTO teachers (full_name, position) VALUES
+('Ежова Анна Владимировна', 'Руководитель практики от отделения СПО'),
+('Сафин Ильнар Равильевич', 'Преподаватель'),
+('Хабибуллина Гульнара Мухаматовна', 'Старший мастер отделения СПО'),
+('Иванов Пётр Сергеевич', 'Преподаватель'),
+('Смирнова Елена Алексеевна', 'Преподаватель');
+
+INSERT INTO disciplines (name, hours) VALUES
+('Базы данных', 144),
+('Программирование на языках высокого уровня', 108),
+('Разработка программных модулей', 72),
+('Разработка мобильных приложений', 54),
+('Системное программирование', 54),
+('Основы алгоритмизации', 36);
+
+INSERT INTO students (last_name, first_name, middle_name, birth_date, group_id) VALUES
+('Пожидаев', 'Евгений', 'Александрович', '2006-05-14', 1),
+('Абдуллин', 'Рашиль', 'Ильдусович', '2006-02-20', 1),
+('Иванова', 'Анна', 'Дмитриевна', '2006-07-03', 1),
+('Петров', 'Дмитрий', 'Алексеевич', '2006-01-09', 1),
+('Соколова', 'Мария', 'Олеговна', '2006-04-22', 1),
+('Козлов', 'Артем', 'Николаевич', '2006-10-11', 1),
+('Морозова', 'Виктория', 'Витальевна', '2006-08-30', 1),
+('Волков', 'Максим', 'Игоревич', '2006-06-17', 1),
+('Смирнов', 'Александр', 'Владимирович', '2005-11-05', 2),
+('Кузнецова', 'Елизавета', 'Максимовна', '2005-12-13', 2),
+('Новиков', 'Никита', 'Олегович', '2006-03-02', 2),
+('Орлова', 'Дарья', 'Сергеевна', '2005-09-28', 2),
+('Егоров', 'Денис', 'Андреевич', '2005-07-19', 3),
+('Зайцева', 'Алина', 'Романовна', '2006-01-31', 3),
+('Матвеев', 'Роман', 'Витальевич', '2005-04-09', 3),
+('Федотова', 'Ксения', 'Павловна', '2005-11-25', 3);
+
+INSERT INTO assignments (group_id, discipline_id, teacher_id, semester) VALUES
+(1, 1, 2, 1),
+(1, 2, 4, 1),
+(1, 3, 1, 1),
+(2, 1, 5, 1),
+(2, 2, 2, 2),
+(3, 4, 5, 1),
+(3, 6, 4, 1);
+
+INSERT INTO grades (student_id, assignment_id, grade_date, value, control_type) VALUES
+(1, 1, '2026-11-25', 5, 'Текущий'),
+(1, 1, '2026-12-03', 4, 'Рубежный'),
+(2, 1, '2026-11-25', 4, 'Текущий'),
+(2, 2, '2026-11-28', 5, 'Текущий'),
+(3, 2, '2026-11-28', 3, 'Текущий'),
+(4, 1, '2026-11-25', 2, 'Текущий'),
+(4, 1, '2026-12-03', 3, 'Рубежный'),
+(5, 3, '2026-12-05', 4, 'Зачёт'),
+(6, 3, '2026-12-05', 4, 'Зачёт'),
+(7, 3, '2026-12-05', 5, 'Зачёт'),
+(8, 3, '2026-12-05', 3, 'Зачёт'),
+(9, 4, '2026-11-30', 4, 'Текущий'),
+(9, 5, '2026-12-01', 3, 'Текущий'),
+(10, 4, '2026-11-30', 5, 'Текущий'),
+(11, 4, '2026-11-30', 2, 'Текущий'),
+(12, 5, '2026-12-10', 5, 'Зачёт'),
+(13, 7, '2026-12-10', 4, 'Экзамен'),
+(14, 7, '2026-12-10', 3, 'Экзамен'),
+(15, 7, '2026-12-10', 5, 'Экзамен'),
+(16, 7, '2026-12-10', 4, 'Экзамен'),
+(1, 3, '2026-12-05', 5, 'Зачёт'),
+(2, 3, '2026-12-05', 4, 'Зачёт'),
+(3, 3, '2026-12-05', 3, 'Зачёт');
+
+INSERT INTO absences (student_id, assignment_id, absence_date, hours, is_excused) VALUES
+(4, 1, '2026-11-27', 2, FALSE),
+(9, 4, '2026-11-24', 4, TRUE),
+(11, 4, '2026-12-02', 2, FALSE),
+(13, 7, '2026-12-08', 2, TRUE);
+
+INSERT INTO users (login, password_hash, salt, role, teacher_id, student_id) VALUES
+('admin', '2c32020489cc4b7a1e0b15a7f1f51e19f03753d63f030f8f65bb4ee645a49c6a', 'e90ab7dc032b4815', 'admin', NULL, NULL),
+('ezhova', '680cc7cef4410200fef1517ac2d5215badfc4bfda905f9b3298de52ae22ed24a', '1d24086f9aac4191', 'teacher', 1, NULL),
+('safin', '011706c94b79068b1693df137f5e1e978112a57d98860da570cc5d5f129790ca', '6b0a9e6260d747ec', 'teacher', 2, NULL),
+('abdullin', '96fb7c0b8519049deb8a837f5c63e0cdeee0c64d3da16ead50b5874abd69677d', '5f816e7225f74426', 'student', NULL, 2);
+
+SELECT 'specialties' AS t, COUNT(*) FROM specialties
+UNION ALL SELECT 'student_groups', COUNT(*) FROM student_groups
+UNION ALL SELECT 'students', COUNT(*) FROM students
+UNION ALL SELECT 'teachers', COUNT(*) FROM teachers
+UNION ALL SELECT 'disciplines', COUNT(*) FROM disciplines
+UNION ALL SELECT 'assignments', COUNT(*) FROM assignments
+UNION ALL SELECT 'grades', COUNT(*) FROM grades
+UNION ALL SELECT 'absences', COUNT(*) FROM absences
+UNION ALL SELECT 'users', COUNT(*) FROM users;
+
+-- Added by Supabase: enable Row Level Security on newly created tables
+ALTER TABLE specialties ENABLE ROW LEVEL SECURITY;
+ALTER TABLE student_groups ENABLE ROW LEVEL SECURITY;
+ALTER TABLE students ENABLE ROW LEVEL SECURITY;
+ALTER TABLE teachers ENABLE ROW LEVEL SECURITY;
+ALTER TABLE disciplines ENABLE ROW LEVEL SECURITY;
+ALTER TABLE assignments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE grades ENABLE ROW LEVEL SECURITY;
+ALTER TABLE absences ENABLE ROW LEVEL SECURITY;
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+
+
+-- source: dashboard
+-- user: session:adc88c67-fc4f-47f3-97c2-595a8ef56895
+-- date: 2026-12-19T02:20:18.777Z",postgres,null,[],null
+8e25af56-eccf-4677-83f5-4562bc99a305,"""2026-12-19T02:20:08.696Z""",POST,/admin/v1/network-bans/retrieve,200,2026-12-19T02:20:08.696000,success,POST | 200 | https://pxsyscvxnsqqwvypripg.supabase.co/admin/v1/network-bans/retrieve | @supabase-infra/mgmt-api/v1.1128.2,edge,null,[],null
